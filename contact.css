@@ -1,0 +1,78 @@
+/* =========================================================
+   Contact page + its thank-you page
+   Uses the design tokens from style.css
+
+   HOW THE FORM WORKS (Netlify Forms, free up to 100 messages a month):
+   1. Publish the site. Netlify finds the form by its data-netlify="true".
+      If messages don't appear, turn on form detection in Netlify:
+      Site configuration → Forms → Enable form detection, then redeploy.
+   2. Read messages in Netlify under Forms → "contact".
+   3. To get each message by email: Forms → Form notifications →
+      Add notification → Email notification.
+   The form only sends from the live Netlify site, not from Live Server.
+   ========================================================= */
+
+.contact-page { padding-block: clamp(56px, 9vw, 110px) var(--space); }
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: clamp(32px, 6vw, 72px);
+}
+
+.contact-intro > * + * { margin-top: 1rem; }
+.contact-intro h1 { margin-top: 10px; }
+.contact-intro .lede {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  color: var(--text-strong);
+}
+
+/* ===== The form ===== */
+.contact-form {
+  display: grid;
+  gap: 18px;
+  background: var(--text-inverse);
+}
+
+.field { display: grid; gap: 6px; }
+.field label {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  font-size: 1rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(5, 146, 136, .25);
+}
+
+.contact-form .btn { justify-self: start; }
+
+/* ===== Thank-you page ===== */
+.contact-thanks {
+  max-width: 640px;
+  text-align: center;
+}
+.contact-thanks > * + * { margin-top: 1rem; }
+.contact-thanks .lede { color: var(--text-soft); }
+.contact-thanks .btn-row { justify-content: center; margin-top: 1.8rem; }
+
+/* Phones: stack the words above the form */
+@media (max-width: 820px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+}

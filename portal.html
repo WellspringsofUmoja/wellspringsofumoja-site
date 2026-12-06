@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W.i.s.dom Web Portal — Wellsprings of Umoja</title>
+  <meta name="description" content="A web of ideas from the Wellsprings of Umoja foundation. Explore the map, search the cards, and follow the connections.">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+
+  <script src="/main.js" defer></script>
+  <script src="/cards.js" defer></script>
+  <script src="/portal.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <!-- Intro -->
+    <section class="portal-intro">
+      <div class="container">
+        <span class="eyebrow">Wellsprings of Umoja</span>
+        <h1>W.i.s.dom Web Portal</h1>
+        <p class="lede">Wander the web — tap a concept on the map, browse the cards, or read through them all below.</p>
+
+        <!-- What's new: a slim bar that opens. Filled in automatically from the dates in cards.js -->
+        <details class="portal-news" id="portal-news" hidden>
+          <summary>
+            <span class="portal-updated">Last updated <time id="portal-updated"></time></span>
+            <span class="news-toggle">What’s new</span>
+          </summary>
+          <div class="news-grid">
+            <div class="news-col">
+              <h2 class="news-title">Latest additions</h2>
+              <ul class="news-list" id="news-added"></ul>
+            </div>
+            <div class="news-col">
+              <h2 class="news-title">Latest updates</h2>
+              <ul class="news-list" id="news-updated"></ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 1. Map -->
+    <section class="portal-map" id="map" aria-label="Map of ideas">
+      <div class="container">
+        <div class="map-frame">
+          <p class="map-hint">Drag to move · scroll or pinch to zoom</p>
+          <p class="map-legend"><span class="legend-dot" aria-hidden="true"></span>Inner Sense Alchemy</p>
+
+          <svg id="web-map" viewBox="0 0 1300 680" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of connected ideas">
+            <g id="map-viewport">
+              <g id="map-edges"></g>
+              <g id="map-nodes"></g>
+            </g>
+          </svg>
+
+          <div class="map-controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-reset" aria-label="Reset view">⟲</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Search + horizontal card strip -->
+    <section class="portal-browse" aria-label="Search the cards">
+      <div class="container">
+        <div class="search-row">
+          <label class="search-field">
+            <span class="visually-hidden">Search the insights</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="card-search" placeholder="Search the web of ideas…" autocomplete="off">
+          </label>
+          <p class="search-status" id="search-status" aria-live="polite"></p>
+        </div>
+
+        <div class="card-strip" id="card-strip"></div>
+        <p class="strip-empty" id="strip-empty" hidden>No insights match that search yet.</p>
+      </div>
+    </section>
+
+    <!-- 3. Every card as an accordion -->
+    <section class="portal-list" aria-labelledby="list-title">
+      <div class="container">
+        <h2 id="list-title" class="accent-bar">Every insight</h2>
+        <p class="list-intro">Open any insight card to read more. The cards stay open as you go, so you can follow a thread.</p>
+        <div class="accordion-list" id="card-list"></div>
+        <p class="strip-empty" id="list-empty" hidden>No insights match that search yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* =========================================================
+   Support page — tithes & offerings
+   Uses the design tokens from style.css
+   ========================================================= */
+
+/* A comfortable reading width for the text sections */
+.support-read { max-width: 720px; }
+.support-read > * + * { margin-top: 1rem; }
+.support-read .btn-row { margin-top: 1.6rem; }
+
+/* ===== Intro ===== */
+.support-intro {
+  padding-block: clamp(56px, 9vw, 110px) var(--space);
+  text-align: center;
+}
+.support-intro h1 { margin-top: 10px; }
+.support-intro .lede {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  color: var(--text-strong);
+}
+
+/* The three ways to offer */
+.support-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  margin-top: clamp(36px, 6vw, 56px);
+  text-align: left;
+}
+.support-ways a {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  transition: transform .2s var(--ease), border-color .2s var(--ease);
+}
+.support-ways a:hover { transform: translateY(-3px); border-top-color: var(--action-alt); }
+.support-ways h2 { font-size: 1.35rem; margin: 10px 0 8px; }
+.support-ways p { color: var(--text-soft); font-size: .95rem; }
+
+.way-number {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--section-strong);
+  color: var(--text-inverse);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+/* Section headings inside the colored bands */
+.support-head { max-width: 640px; }
+.support-head > * + * { margin-top: .6rem; }
+
+/* Small labels stay readable on the amber and rust bands */
+:is(.section--warm, .section--strong) .eyebrow { color: var(--text-inverse); }
+
+/* ===== 1. Financial offerings ===== */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.offer-card--wide { grid-column: 1 / -1; }
+
+/* Cards sit on the amber band, so keep their text dark */
+.offer-card :is(h3, h4, strong) { color: var(--text-strong); }
+.offer-card h3 { margin-bottom: 0; }
+.card.offer-card .btn { margin-top: 0; }
+
+.offer-handle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.offer-small {
+  margin-top: auto;
+  font-size: .85rem;
+  color: var(--text-soft);
+}
+
+/* Copy buttons */
+.copy-btn {
+  padding: 7px 16px;
+  border: 2px solid var(--action-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--action-strong);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.copy-btn:hover { background: var(--action-strong); color: var(--text-inverse); }
+.copy-btn.is-copied {
+  background: var(--action-alt);
+  border-color: var(--action-alt);
+  color: var(--text-inverse);
+}
+
+/* Crypto addresses */
+.crypto-list { width: 100%; list-style: none; padding: 0; }
+.crypto-list li {
+  display: grid;
+  grid-template-columns: 9.5em 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.crypto-list li:last-child { border-bottom: 0; }
+.coin { font-weight: 600; }
+.address {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(182, 172, 155, .25);
+  font-size: .8rem;
+  word-break: break-all;   /* long addresses wrap instead of overflowing */
+}
+
+@media (max-width: 640px) {
+  .crypto-list li { grid-template-columns: 1fr; }
+  .crypto-list .copy-btn { justify-self: start; }
+}

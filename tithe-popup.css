@@ -1,0 +1,40 @@
+/* =========================================================
+   tithe-popup.css — styles for the tithe reminder pop-up
+   Uses the design tokens from style.css
+   ========================================================= */
+
+.tithe-popup {
+  width: min(100% - 32px, 520px);
+  padding: clamp(28px, 5vw, 44px);
+  border: 0;
+  border-top: 5px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(58, 50, 44, .35);
+  text-align: center;
+}
+.tithe-popup[open] { animation: tithe-popup-in .35s var(--ease); }
+.tithe-popup::backdrop { background: rgba(58, 50, 44, .55); }
+
+@keyframes tithe-popup-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.tithe-popup h2 { margin: 10px 0 14px; }
+.tithe-popup .btn-row { justify-content: center; margin-top: 26px; }
+
+.tithe-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-strong);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.tithe-popup-close:hover { background: var(--action); color: var(--text); }

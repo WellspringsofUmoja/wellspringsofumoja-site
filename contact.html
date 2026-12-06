@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Wellsprings of Umoja</title>
+  <meta name="description" content="Reach out to the Wellsprings of Umoja foundation and join us in co-creating the w.i.s.e world we all know is possible.">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/contact.css">
+
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="contact-page">
+      <div class="container contact-wrap">
+
+        <div class="contact-intro">
+          <span class="eyebrow">Connect</span>
+          <h1>Join us in this mission</h1>
+          <p class="lede">This is our opportunity to build this up from within, out into the world.</p>
+          <p>Join us in this mission, and let’s co-create the w.i.s.e world we all know is possible.</p>
+        </div>
+
+        <!-- Netlify Forms: Netlify collects these messages for you (see the notes in contact.css).
+             After someone sends a message, they're taken to contact-thanks.html. -->
+        <form class="contact-form card" name="contact" method="POST" action="/contact-thanks.html"
+              data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+
+          <!-- Hidden trap for spam bots: real people never see or fill this in -->
+          <p class="visually-hidden">
+            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button class="btn btn--strong" type="submit">Send message</button>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

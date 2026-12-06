@@ -1,0 +1,237 @@
+/* =========================================================
+   About page — Council of Guides, Mission, Fellowship
+   Uses the design tokens from style.css
+   ========================================================= */
+
+/* A comfortable reading width for text */
+.about-read { max-width: 760px; }
+.about-read > * + * { margin-top: 1rem; }
+.about-block { margin-top: clamp(36px, 6vw, 56px); }
+.about-block .btn-row { margin-top: 1.8rem; }
+
+.about-read blockquote {
+  padding-left: 18px;
+  border-left: 3px solid var(--pop);
+  font-family: var(--font-mark);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--text-strong);
+}
+
+.about-subhead { margin-top: clamp(40px, 6vw, 60px); margin-bottom: 18px; }
+
+/* ===== Intro ===== */
+.about-intro {
+  padding-block: clamp(56px, 9vw, 110px) clamp(32px, 5vw, 48px);
+  text-align: center;
+}
+.about-intro .about-read { margin-inline: auto; }
+.about-intro h1 { margin-top: 10px; }
+.about-intro .lede {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  color: var(--text-strong);
+}
+
+/* Jump links to the three sections */
+.about-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.about-jump a {
+  padding: 10px 20px;
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-strong);
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.about-jump a:hover { background: var(--action-strong); color: var(--text-inverse); }
+
+/* ===== 1. Council: the guides ===== */
+.guides {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.guide {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: clamp(20px, 4vw, 36px);
+  align-items: start;
+}
+.guide-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--border-strong);
+  background: var(--section);
+}
+.guide h3 { margin: 4px 0 12px; }
+.guide p + p { margin-top: .8em; }
+.guide-role {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-warm);
+}
+
+@media (max-width: 640px) {
+  .guide { grid-template-columns: 1fr; }
+  .guide-photo { width: 120px; height: 120px; }
+}
+
+/* ===== Click-to-open details (declaration, election process) ===== */
+.about-more {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--text-inverse);
+  overflow: hidden;
+}
+.about-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(220, 174, 8, .15);
+  color: var(--text-strong);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background .2s var(--ease);
+}
+.about-more summary::-webkit-details-marker { display: none; }
+.about-more summary:hover { background: rgba(220, 174, 8, .3); }
+.about-more summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+.about-more[open] summary { border-bottom: 1px solid var(--border); }
+.about-more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.about-more > div { padding: 18px 20px 20px; }
+.about-more > div > * + * { margin-top: .9em; }
+.about-more h4 { margin-top: 1.4em; }
+
+.steps { padding-left: 1.4em; }
+.steps li + li { margin-top: .7em; }
+.steps li::marker { color: var(--pop); font-weight: 600; }
+
+/* ===== 2. Mission (teal band) ===== */
+.mission-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: mission;
+  margin-top: 1.6rem;
+}
+.mission-list li {
+  position: relative;
+  padding: 0 0 0 52px;
+  font-family: var(--font-head);
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  line-height: 1.5;
+  counter-increment: mission;
+}
+.mission-list li + li { margin-top: 1.1em; }
+.mission-list li::before {
+  content: counter(mission);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.faith p {
+  position: relative;
+  padding-left: 52px;
+}
+.faith p + p { margin-top: 1.2em; }
+.faith-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--action);
+  border-radius: 50%;
+  color: var(--action);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.about-link-on { margin-top: 2rem !important; }
+.section--deep .about-link-on a { color: var(--action); font-weight: 600; }
+
+/* ===== 3. Fellowship: membership tiers as a path ===== */
+.tiers {
+  list-style: none;
+  padding: 0;
+  counter-reset: tier;
+  max-width: 760px;
+}
+.tiers li {
+  position: relative;
+  padding: 0 0 26px 56px;
+  counter-increment: tier;
+}
+/* The line joining the steps */
+.tiers li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--border);
+}
+/* The numbered circle */
+.tiers li::before {
+  content: counter(tier);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--section-strong);
+  color: var(--text-inverse);
+  font-weight: 600;
+  font-size: .95rem;
+}
+/* Guide tiers (4–6) get a teal circle */
+.tiers li:nth-child(n+4)::before { background: var(--action-alt); }
+
+.tiers h4 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin: 6px 0 6px;
+}
+.tiers p { color: var(--text-soft); }

@@ -1,0 +1,561 @@
+/* =========================================================
+   W.i.s.dom Web Portal — page styles
+   Uses the design tokens from style.css
+   ========================================================= */
+
+/* Hidden means hidden — guards against display rules overriding it */
+[hidden] { display: none !important; }
+
+/* ===== Intro ===== */
+.portal-intro {
+  padding-block: clamp(40px, 7vw, 72px) 24px;
+  text-align: center;
+}
+.portal-intro h1 { margin-top: 8px; }
+.portal-intro .lede { margin-top: 12px; color: var(--text-soft); }
+
+/* ===== 1. Map ===== */
+.portal-map { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+.map-frame {
+  position: relative;
+  height: clamp(380px, 64vh, 660px);
+  background: rgba(253, 250, 244, .5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#web-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;     /* lets the map handle drag + pinch itself */
+  user-select: none;
+  cursor: grab;
+}
+#web-map.is-dragging { cursor: grabbing; }
+
+.map-hint {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: .8rem;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.map-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+.map-controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text-strong);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.map-controls button:hover { background: var(--action); color: var(--text); }
+
+/* Lines */
+.map-edge {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  transition: stroke .2s, stroke-width .2s, opacity .2s;
+}
+.map-edge.is-active { stroke: var(--action-alt); stroke-width: 3; }
+.map-edge.is-dim { opacity: .35; }
+
+/* Nodes */
+.map-node { cursor: pointer; outline: none; transition: opacity .2s; }
+.map-node circle {
+  fill: var(--background);
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  transition: fill .2s, stroke .2s;
+}
+.map-node text {
+  font-family: var(--font-head);
+  font-size: 17px;
+  fill: var(--text);
+  paint-order: stroke;             /* soft halo keeps labels readable over lines */
+  stroke: var(--background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.map-node.is-hub circle { fill: var(--section-strong); }
+.map-node.is-hub text { font-size: 21px; fill: var(--text-strong); }
+
+.map-node:hover circle { fill: var(--action); }
+.map-node:focus-visible circle { stroke: var(--focus-ring); stroke-width: 4; }
+.map-node.is-active circle { fill: var(--action-alt); stroke: var(--section-deep); }
+.map-node.is-linked circle { stroke: var(--action-alt); stroke-width: 3; }
+.map-node.is-dim { opacity: .4; }
+.map-node.is-faded { opacity: .15; }   /* doesn't match the search */
+
+/* ===== 2. Search + card strip ===== */
+.portal-browse { padding-block: 32px 16px; }
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+
+.search-field {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+.search-field svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--text-soft);
+  pointer-events: none;
+}
+.search-field input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--text-inverse);
+  font-size: 1rem;
+}
+.search-field input:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(5, 146, 136, .25);
+}
+
+.search-status { font-size: .9rem; color: var(--text-soft); }
+
+.card-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 4px 18px;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.portal-card {
+  flex: 0 0 min(78vw, 260px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .2s var(--ease), border-color .2s var(--ease);
+}
+.portal-card:hover { transform: translateY(-3px); border-top-color: var(--action-alt); }
+.portal-card.is-open { border-top-color: var(--action); }   /* its accordion is open */
+
+.portal-card-title {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+.portal-card-summary { font-size: .95rem; line-height: 1.5; color: var(--text-soft); }
+
+.strip-empty { color: var(--text-soft); font-style: italic; }
+
+/* ===== 3. Accordion list ===== */
+.portal-list { padding-block: 32px var(--space); }
+.list-intro { margin: 18px 0 24px; color: var(--text-soft); }
+
+.accordion-list { display: grid; gap: 12px; }
+
+.accordion {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin-top: calc(var(--header-h) + 12px);   /* lands below the sticky header */
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.accordion[open] {
+  background: var(--text-inverse);
+  border-left-color: var(--action);
+  box-shadow: var(--shadow);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;                 /* hides the default triangle */
+  border-radius: var(--radius);
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary:hover .acc-title { color: var(--action-alt); }
+
+.acc-text { flex: 1; display: grid; gap: 4px; }
+.acc-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--text-strong);
+  transition: color .2s var(--ease);
+}
+.acc-summary { font-size: .95rem; color: var(--text-soft); }
+
+/* Plus that turns into a minus */
+.acc-icon {
+  position: relative;
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.acc-icon::before,
+.acc-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--text-strong);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform .25s var(--ease);
+}
+.acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.accordion[open] .acc-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+/* The opened content */
+.acc-body {
+  padding: 4px clamp(22px, 4vw, 40px) 28px;
+  animation: acc-in .3s var(--ease);
+}
+@keyframes acc-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.acc-body h3 { margin: 28px 0 12px; }
+.acc-body h3.dialog-heading { margin-top: 8px; }
+.acc-body p + p { margin-top: 1em; }
+.acc-body img { margin: 20px 0; border-radius: var(--radius); }
+.acc-body figcaption { margin-top: -12px; font-size: .85rem; color: var(--text-soft); }
+.acc-body blockquote {
+  margin: 20px 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--pop);
+  font-family: var(--font-head);
+  font-style: italic;
+}
+.acc-body audio { width: 100%; margin: 16px 0; }
+
+/* Links to other cards */
+.acc-body a[href^="#"] {
+  color: var(--action-alt);
+  font-weight: 600;
+  text-decoration-style: dotted;
+}
+.acc-body a.heading-link {
+  color: var(--text-strong);
+  font-weight: 400;
+  text-decoration: none;
+}
+.acc-body a.heading-link::after { content: " →"; color: var(--pop); font-size: .8em; }
+.acc-body a.heading-link:hover { color: var(--action-alt); }
+
+/* Video embeds: wrap an iframe in <div class="video-embed"> */
+.video-embed {
+  aspect-ratio: 16 / 9;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.video-embed iframe { width: 100%; height: 100%; border: 0; }
+
+/* Connected cards */
+.acc-links {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.acc-links h4 {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-warm);
+}
+.acc-links ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.acc-body .acc-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--section);
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+.acc-body .acc-links a:hover { background: var(--action-alt); color: var(--text-inverse); }
+
+.acc-to-map {
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: .85rem;
+  color: var(--action-alt);
+  border-bottom: 1px solid transparent;
+}
+.acc-to-map:hover { border-bottom-color: var(--action-alt); }
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-body { animation: none; }
+}
+
+/* ===== Accordion inside a card ===== */
+.sub-accordion {
+  margin: 20px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--background);
+  overflow: hidden;               /* keeps the tinted bar inside the rounded corners */
+}
+
+/* The clickable bar */
+.accordion .sub-accordion summary {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 0;
+  background: rgba(220, 174, 8, .15);     /* soft gold wash */
+  font-weight: 600;
+  color: var(--text-strong);
+  transition: background .2s var(--ease);
+}
+.accordion .sub-accordion summary:hover { background: rgba(220, 174, 8, .3); }
+.accordion .sub-accordion[open] summary { border-bottom: 1px solid var(--border); }
+
+/* The arrow: points down when closed, flips up when open */
+.accordion .sub-accordion summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid var(--text-strong);
+  border-bottom: 2px solid var(--text-strong);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+.accordion .sub-accordion[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+/* The content that opens */
+.sub-accordion > div { padding: 16px 18px 18px; }
+/* ===== Centered poem ===== */
+.poem { text-align: center; }
+
+/* Center the image + text row as a group */
+.poem .side-by-side { justify-content: center; }
+
+/* The gold side line looks off-balance on centered text, so drop it here */
+.poem blockquote {
+  border-left: 0;
+  padding-left: 0;
+}
+
+/* ===== Numbered steps inside a card ===== */
+.acc-body ol { margin: 16px 0; padding-left: 1.4em; }
+.acc-body li + li { margin-top: .8em; }
+.acc-body li::marker { color: var(--pop); font-weight: 600; }
+
+/* ===== Card types: Inner Sense Alchemy ===== */
+/* Change these two colors to restyle every alchemy card at once */
+:root {
+  --alchemy:      #024743;                 /* deep teal: outline, label, open state */
+  --alchemy-soft: #c6dcd3;                 /* pale teal: circle fill (solid, so lines stay behind it) */
+}
+
+/* Map circles */
+.map-node.type-alchemy circle {
+  fill: var(--alchemy-soft);
+  stroke: var(--alchemy);
+  stroke-width: 2.5;
+}
+.map-node.type-alchemy text { fill: var(--alchemy); }
+.map-node.type-alchemy:hover circle { fill: var(--action); }
+.map-node.type-alchemy.is-active circle { fill: var(--alchemy); }
+
+/* Label shown on the strip card and the accordion */
+.card-tag {
+  font-family: var(--font-body);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--alchemy);
+}
+
+/* Strip card and accordion accents */
+.portal-card.type-alchemy:not(.is-open) { border-top-color: var(--alchemy); }
+.accordion.type-alchemy { border-left-color: var(--alchemy); }
+
+/* Map key */
+.map-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--alchemy-soft);
+  border: 2px solid var(--alchemy);
+}
+/* Alchemy strip cards light up on hover like the others */
+.portal-card.type-alchemy:not(.is-open):hover { border-top-color: var(--action-alt); }
+
+/* ===== Dates + "What's new" panel ===== */
+
+/* The "What's new" bar at the top of the page: a slim bar that opens */
+.portal-news {
+  max-width: 560px;
+  margin: 20px auto 0;
+  background: var(--text-inverse);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-align: left;
+}
+.portal-news[open] {
+  max-width: 760px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.portal-news summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  list-style: none;               /* hides the default triangle */
+  font-size: .85rem;
+  color: var(--text-soft);
+  border-radius: 999px;
+}
+.portal-news summary::-webkit-details-marker { display: none; }
+
+.news-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--action-alt);
+}
+.portal-news summary:hover .news-toggle { text-decoration: underline; }
+
+/* Small arrow: points down when closed, flips up when open */
+.news-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+.portal-news[open] .news-toggle::after { transform: translateY(1px) rotate(-135deg); }
+
+.portal-news .news-grid {
+  padding: 16px clamp(18px, 4vw, 28px) 18px;
+  border-top: 1px solid var(--border);
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px 36px;
+}
+
+.news-title {
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-warm);
+}
+
+.news-list { list-style: none; padding: 0; }
+.news-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-list li:last-child { border-bottom: 0; }
+
+.news-list a {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+.news-list a:hover { color: var(--action-alt); text-decoration: underline; }
+
+.news-date {
+  flex-shrink: 0;
+  font-size: .8rem;
+  color: var(--text-soft);
+}
+
+/* The date at the bottom of each strip card */
+.portal-card-date {
+  margin-top: auto;            /* sits at the bottom of the strip card */
+  padding-top: 6px;
+  font-size: .78rem;
+  color: var(--text-soft);
+}
+
+/* The date at the end of an opened card */
+.acc-body .acc-date {
+  margin-top: 28px;
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
