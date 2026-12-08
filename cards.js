@@ -267,7 +267,7 @@ window.PORTAL_CARDS = [
   {
     id: 'well-breath',
     added: '2026-11-13',
-    updated: '2026-11-17',
+    updated: '2026-12-08',
     title: 'The Well Breath',
     type: 'alchemy',
     summary: 'A breath you can always choose, even in your final one.',
@@ -290,6 +290,12 @@ window.PORTAL_CARDS = [
       <ol start="4">
         <li><strong>Breathe in</strong> as if you, and your making of this choice, are the something you love. <strong>Breathe out</strong> as if you don’t want to blow out that flame.</li>
       </ol>
+          <div class="video-embed">
+        <video controls playsinline preload="metadata" poster="/images/WellBreathPoster.jpg">
+          <source src="/video/WellBreath.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="/videos/WellBreath.mp4">Download it here</a>.
+        </video>
+      </div>
     `,
   },
 
@@ -489,4 +495,101 @@ window.PORTAL_CARDS = [
       <blockquote>It’s really important to recognize, as often as possible, when we’re standing outside of w.i.s.dom and in d.i.s.ease.</blockquote>
     `,
   },
+    {
+    id: 'wombverse',
+    added: '2026-12-08',
+    updated: '',
+    title: 'The WombVerse Meditation',
+    type: 'alchemy',
+    summary: 'A journey through color, from the darkness of the womb to your own unmistakable bloom.',
+    x: 260, y: 430,
+    links: ['well-breath', 'soft-lips', 'wellness'],
+    body: `
+      <p>A journey through color, from the darkness of the <a href="#womb">womb</a> where you were first nourished, to your own unmistakable bloom. Listen to the recording, read it slowly, or both. Find a comfortable seat, take a <a href="#well-breath">Well Breath</a>, and linger wherever it feels good.</p>
+ 
+      <p>I always knew I wanted to begin in the womb and move through the rainbow. But it was my son who brought in the star and the bloom – and when he did, the whole thing became complete. Together we have used this visualization to anchor ourselves before muscle testing, to tend our energy field, and sometimes simply to settle his nervous system when his breath felt tight. He often falls asleep somewhere around green.</p>
+ 
+      <p>We call it the WombVerse Meditation. From black through green, you are nurturing the love that grounds you. In the light blue and indigo, you are speaking and seeing your intention clearly. In the purple and the prayer, you are calling in Source. And in the white, the star, and the bloom – you receive. You glow by that light, fully supported, fully held, ready.</p>
+ 
+      <!-- Put the recording in your audio folder with this exact name -->
+      <audio controls preload="none" src="/audio/WombVerse-Meditation.mp3"></audio>
+ 
+      <p><em>Open each color in order, read it slowly (or listen), and let it land before moving to the next.</em></p>
+ 
+      <div class="wombverse">
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#4a0080"></span>Black: the womb</summary>
+          <div>
+            <p>Close your eyes. See the first color you saw as you were being nourished within the greater wholeness of the womb. This is where you began. Not in struggle, in pure unconditional nourishment. You were held in wholeness here. Loved here, before you had done a single thing to earn it. Let the black hold you the way it held you then.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#b71c1c"></span>Red: the liquid of life</summary>
+          <div>
+            <p>The blood that poured with you out of your mother's womb as you were born. The blood that is contained inside your body right now, moving through you in this very moment. Feel it in the seat of your being – your root chakra – the very foundation of your presence here. The blood that reminds you that you are always connected to that great common Source, the sea that underlies all living things. This is the liquid of life. The liquid spark of life that has been with us since primordial times. Our inner ocean always moving, always staying, always ours. This is the blood that connects you through your lineage into all lineages, because we all come from the same great mother. This is the blood that connects you to every sister and every brother, every sea-star and every sea-bling, you share throughout all of hue'm'nity and all of life. You did not arrive alone. You arrived carrying all of them with you. Feel the belonging in that. You are not separate. You never were.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#e65100"></span>Orange: blood becoming clay</summary>
+          <div>
+            <p>Feel the red begin to slightly harden and shift into something malleable. Something you can begin to form with your creativity. Feel it in your lower belly – your sacral chakra – the seat of your capacity to create, to mold, to form the world around you with your hands. Feel the joy in that. You have planted a seed within your fertile clay. This is a blessing of your life.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#f57f17"></span>Yellow: sun warming the seed</summary>
+          <div>
+            <p>And now the sun. Golden rays pouring down through you, warming everything that has formed. Feel it in your upper belly – your hara chakra – the center of your will, your confidence, your fire. This is the love that believes in you, that says you have what you need, that you are enough. Feel your confidence here not as something you manufactured, but as something the love of Source is offering you. You are warmed. You are ready. Your seed is nourished.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#2e7d32"></span>Green: the seed grows</summary>
+          <div>
+            <p>That seed grows. A small, tender plant pushing up toward the light. Feel it open in your heart – your heart chakra – the center of all love and connection. This green is love in its most relational form. Love for yourself. Love for all of your relations. Love for the web of living things you are inseparably woven into. Let yourself feel how that love moves, not just inward, but outward, in every direction. You are loved. You are loving. The centering is complete.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#0277bd"></span>Light blue: breathe and speak</summary>
+          <div>
+            <p>As that plant grows taller, it begins to feel the air moving around it. Light blue air, the breath of life. Feel it in your throat – your throat chakra – the center of your voice, your expression, your capacity to cocreate with your words. And here we begin to speak. But first – notice your breath. Because we cocreate not only with our words but with every breath we take. We can choose shallow, tight breaths that close us in. Or we can choose to breathe as if we are breathing in something we love the smell of – deep, delicious, full breaths that open us wide. Take one of those breaths now. Breathe in as if something you love is right in front of you. Let it fill you completely. Now, as you breathe, speak this truth either aloud or within yourself: This practice is in service of my wellness. My deepest yes. My most nourishing yum. Let the light blue carry those words. Let them be real. Let them be yours.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#1565c0"></span>Indigo: breathe in the whole sky</summary>
+          <div>
+            <p>Now breathe wider. Breathe in the whole sky. Let the deep indigo blue of space fill you, expansive, boundless, full of possibility. Feel it between your eyebrows – your third eye chakra – the seat of your inner sight, your intuition, your capacity to see beyond what is visible. And here we see. Not just with your eyes, but with your thoughts. With the full capacity of your mind turned toward what is possible for you. See yourself well. See your energy field flowing freely. Let your thoughts open you all the way to the great mystery – orienting by your wellspring.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#7b1fa2"></span>Purple: calling in Source</summary>
+          <div>
+            <p>With your eyes wide open, witness the red of your origin rising up to meet the indigo of your expansive sight and becoming purple. Feel it on the top of your head – your crown chakra – the portal through which you connect to Source, to all that is above and beyond and within. The color of remembrance. The affirmation that you came from Source, that you are held by Source, that you have never for a single moment been separate from Source. And now we call in. Offer your prayer now in whatever form is true for you. Ask Source to support this process. Take as long as you need.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#fffde0"></span>White: you are the star</summary>
+          <div>
+            <p>Celestial white light. And here is the thing I want you to feel most deeply – this light is not coming from outside of you. It is glowing from inside you. You are the star. Source is responding to your call. And understand this: this light shines ever more brightly being held in the deep, dark blackness of the WombVerse we are all contained within. You are not generating this. You are glowing by it. Let the light draw up anything not serving you – gently, returning it to the earth as compost, as nourishment for what is next.</p>
+          </div>
+        </details>
+ 
+        <details class="sub-accordion">
+          <summary><span class="swatch" style="--swatch:#f48fb1"></span>Bloom: you are held</summary>
+          <div>
+            <p>Your bloom. This is the moment of the fullest arrival – the place where everything you have moved through becomes something living and flowering and unmistakably yours. See your beautiful blooming unfold. Hear the soft sounds of its petals opening. Smell its fragrance – your particular, unreplicable fragrance. Taste its sweetness. Feel the softness of each petal. This bloom rises through you, wrapping around you, becoming a luminous cocoon. Source has answered. You are held.</p>
+          </div>
+        </details>
+      </div>
+ 
+      <blockquote>You are centered. You are held. You are ready. Open your eyes when you feel complete.</blockquote>
+    `,
+  },
 ];
+
