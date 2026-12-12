@@ -680,3 +680,56 @@ a:hover { color: var(--action-hover); }
 .common:hover 
 { color: var(--action-strong); }
 
+/* ===== Welcome section (right after the hero) =====
+   Add to the end of style.css, after the hero styles. */
+ 
+/* Bring the hero's bottom closer, so the image follows naturally */
+.hero--invocation { padding-bottom: clamp(24px, 4vw, 48px); }
+ 
+.welcome {
+  padding-block: clamp(16px, 3vw, 32px) var(--space);
+}
+/* ===== Hero background + Welcome section =====
+   Add to the end of style.css, after the hero styles.
+   (If you added the earlier welcome.css, replace it with this.) */
+ 
+/* Sacred Womb behind the hero, under a soft cream wash so the text stays readable.
+   To show more of the image, lower the .78 (try .65); to soften it more, raise it. */
+.hero--invocation {
+  background:
+    linear-gradient(rgba(233, 223, 210, .78), rgba(233, 223, 210, .78)),
+    url("/images/SacredWomb.jpg") center / cover no-repeat;
+}
+ 
+/* The Welcome section that follows the hero */
+.welcome {
+  padding-block: clamp(48px, 7vw, 88px) var(--space);
+}
+ 
+/* The WellU logo above the name */
+.welcome-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-top: 6px;
+}
+ 
+  
+/* ===== Closing: a note for the future ===== */
+.about-closing { text-align: center; }
+.about-closing .about-read { margin-inline: auto; }
+.section--warm .eyebrow { color: var(--text-inverse); }
+ 
+.forever-link { margin-block: 1.6rem !important; }
+.forever-link a {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--text-inverse);
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;   /* the address wraps on small phones */
+}
+.forever-link a:hover { background: var(--text-inverse); color: var(--section-warm); }
+ 
